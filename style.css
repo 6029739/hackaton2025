@@ -1,0 +1,1014 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(to bottom, #87CEEB 0%, #98D8E8 30%, #B0E0E6 60%, #E0F6FF 100%);
+    min-height: 100vh;
+    padding: 10px;
+    color: #333;
+}
+
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 24px;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #7f8c8d;
+}
+
+.status-panel {
+    display: flex;
+    justify-content: space-around;
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.status-item {
+    text-align: center;
+    flex: 1;
+    min-width: 100px;
+}
+
+.status-item .label {
+    display: block;
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+}
+
+.status-item .value {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.simulation-area {
+    margin: 30px 0;
+    position: relative;
+    min-height: 600px;
+    background: linear-gradient(to bottom, 
+        #E8F4F8 0%, 
+        #D4E8F0 20%,
+        #C0DCE8 40%,
+        #B8D4E0 60%,
+        #A8C4D0 80%,
+        #98B4C0 100%);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Windmolens Container */
+.windmills-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12%;
+    z-index: 10;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    padding: 0 5%;
+}
+
+.windmill {
+    position: relative;
+    width: 60px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.windmill-tower {
+    width: 8px;
+    height: 70%;
+    background: linear-gradient(to right,
+        #6A6A6A 0%,
+        #7A7A7A 50%,
+        #6A6A6A 100%);
+    border: 1px solid #5A5A5A;
+    border-radius: 4px 4px 0 0;
+    box-shadow: 
+        0 0 5px rgba(0, 0, 0, 0.3),
+        inset -2px 0 5px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+.windmill-nacelle {
+    position: absolute;
+    top: 15%;
+    width: 20px;
+    height: 12px;
+    background: linear-gradient(135deg, #8A8A8A 0%, #6A6A6A 100%);
+    border: 1px solid #5A5A5A;
+    border-radius: 3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    z-index: 3;
+    transform-origin: center;
+}
+
+.windmill-blades {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    z-index: 1;
+}
+
+.blade {
+    position: absolute;
+    width: 2px;
+    height: 25px;
+    background: linear-gradient(to bottom,
+        #E0E0E0 0%,
+        #C0C0C0 50%,
+        #A0A0A0 100%);
+    border-radius: 1px;
+    transform-origin: center bottom;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+.blade-1 {
+    transform: rotate(0deg) translateY(-25px);
+}
+
+.blade-2 {
+    transform: rotate(120deg) translateY(-25px);
+}
+
+.blade-3 {
+    transform: rotate(240deg) translateY(-25px);
+}
+
+/* Windmolen animaties */
+.windmill-blades.slow {
+    animation: rotateBlades 3s linear infinite;
+}
+
+.windmill-blades.medium {
+    animation: rotateBlades 2s linear infinite;
+}
+
+.windmill-blades.fast {
+    animation: rotateBlades 1s linear infinite;
+}
+
+.windmill-blades.very-fast {
+    animation: rotateBlades 0.6s linear infinite;
+}
+
+.windmill-blades.stopped {
+    animation: none;
+}
+
+@keyframes rotateBlades {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Geologische lagen - Bovenste sectie */
+.upper-geology {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Lichte bruine laag direct onder het water */
+.upper-ground-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 15%;
+    background: linear-gradient(to bottom, 
+        #C9A882 0%, 
+        #B89872 50%,
+        #A88862 100%);
+    z-index: 2;
+}
+
+/* Donkere bruine bergachtige lagen */
+.upper-mountain-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+        #8B6F47 0%, 
+        #7B5F37 30%,
+        #6B4F27 60%,
+        #5B3F17 100%);
+    clip-path: polygon(
+        0% 100%, 
+        5% 85%, 
+        15% 75%, 
+        25% 80%, 
+        35% 70%, 
+        45% 75%, 
+        55% 65%, 
+        65% 70%, 
+        75% 60%, 
+        85% 65%, 
+        95% 70%, 
+        100% 100%
+    );
+    z-index: 1;
+}
+
+/* Groene basislaag bovenste sectie */
+.upper-green-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background: linear-gradient(to bottom, 
+        #7A9F6F 0%, 
+        #6A8F5F 30%,
+        #5A7F4F 60%,
+        #4A6F3F 100%);
+    clip-path: polygon(
+        0% 100%, 
+        8% 90%, 
+        18% 85%, 
+        28% 88%, 
+        38% 82%, 
+        48% 85%, 
+        58% 78%, 
+        68% 82%, 
+        78% 75%, 
+        88% 78%, 
+        98% 80%, 
+        100% 100%
+    );
+    z-index: 0;
+}
+
+/* Geologische lagen - Onderste sectie */
+.lower-geology {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Lichte bruine laag boven het onderste water */
+.lower-ground-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12%;
+    background: linear-gradient(to top, 
+        #C9A882 0%, 
+        #B89872 50%,
+        #A88862 100%);
+    z-index: 2;
+}
+
+/* Donkere teal-groene ondergrond */
+.lower-ground-mass {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+        #5A7F6F 0%, 
+        #4A6F5F 30%,
+        #3A5F4F 60%,
+        #2A4F3F 100%);
+    clip-path: polygon(
+        0% 0%, 
+        10% 5%, 
+        20% 3%, 
+        30% 6%, 
+        40% 4%, 
+        50% 7%, 
+        60% 5%, 
+        70% 8%, 
+        80% 6%, 
+        90% 9%, 
+        100% 0%, 
+        100% 100%, 
+        0% 100%
+    );
+    z-index: 1;
+}
+
+/* Lake containers voor natuurlijke vormen */
+.lake-container {
+    position: relative;
+    z-index: 3;
+}
+
+.upper-lake-container {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    right: 5%;
+    height: 35%;
+    z-index: 3;
+}
+
+.lower-lake-container {
+    position: absolute;
+    bottom: 2%;
+    left: 5%;
+    right: 5%;
+    height: 20%;
+    z-index: 3;
+}
+
+.lake {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.upper-reservoir {
+    background: transparent;
+    border-radius: 0 0 50% 50% / 0 0 40% 40%;
+    position: relative;
+}
+
+.lower-reservoir {
+    background: transparent;
+    border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+    position: relative;
+}
+
+/* Oever/strand rondom het meer */
+.lake-shore {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 8%;
+    min-height: 8px;
+    background: linear-gradient(to top, 
+        #A88862 0%, 
+        #B89872 50%,
+        #C9A882 100%);
+    z-index: 4;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.lower-reservoir .lake-shore {
+    top: 0;
+    bottom: auto;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Dam voor stuwmeer */
+.dam {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 45px;
+    background: linear-gradient(to bottom, 
+        #4A4A4A 0%, 
+        #5A5A5A 20%,
+        #6A6A6A 50%,
+        #7A7A7A 80%,
+        #8A8A8A 100%);
+    border: 4px solid #3A3A3A;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 
+        0 -6px 20px rgba(0, 0, 0, 0.5),
+        inset 0 3px 8px rgba(255, 255, 255, 0.25),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+    z-index: 5;
+}
+
+.dam::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30%;
+    background: linear-gradient(to bottom, 
+        rgba(255, 255, 255, 0.3) 0%,
+        transparent 100%);
+    border-radius: 8px 8px 0 0;
+}
+
+.lower-reservoir .dam {
+    display: none;
+}
+
+.water {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, 
+        #1A4A6F 0%, 
+        #2A5A7F 15%,
+        #3A6A8F 30%,
+        #4A7A9F 45%,
+        #5A8AAF 60%,
+        #6A9ABF 75%,
+        #7AAACF 90%,
+        #8ABAEF 100%);
+    transition: height 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    min-height: 8%;
+    border-radius: 0 0 50% 50% / 0 0 40% 40%;
+    box-shadow: 
+        inset 0 -15px 40px rgba(0, 0, 0, 0.4),
+        inset 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+.lower-reservoir .water {
+    border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+    box-shadow: 
+        inset 0 15px 40px rgba(0, 0, 0, 0.3),
+        inset 0 -5px 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Water oppervlak met reflectie */
+.water-surface {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: linear-gradient(to bottom, 
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(200, 230, 255, 0.2) 50%,
+        transparent 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+}
+
+.water-label {
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    text-align: center;
+    text-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.5),
+        0 0 8px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 6px 12px;
+    border-radius: 8px;
+    backdrop-filter: blur(4px);
+}
+
+.reservoir-label {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(255, 255, 255, 0.98);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #2c3e50;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+    z-index: 15;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.reservoir-label::before {
+    content: '⛰️';
+    font-size: 14px;
+}
+
+.pipeline-area {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 16%;
+    z-index: 4;
+}
+
+.pipeline {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right,
+        #7A8A8A 0%,
+        #8A9A9A 50%,
+        #7A8A8A 100%);
+    border: 4px solid #6A7A7A;
+    border-radius: 40px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 0 15px rgba(0, 0, 0, 0.3),
+        inset 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.water-flow {
+    position: absolute;
+    width: 70%;
+    left: 15%;
+    height: 0;
+    background: linear-gradient(to bottom, 
+        #4A9ACF 0%, 
+        #3A8ABF 30%,
+        #2A7AAF 60%,
+        #1A6A9F 100%);
+    transition: height 0.3s ease;
+    opacity: 0;
+    border-radius: 20px;
+    box-shadow: 
+        inset 0 0 10px rgba(0, 0, 0, 0.3),
+        0 0 8px rgba(58, 138, 191, 0.5);
+}
+
+.water-flow.active {
+    opacity: 1;
+}
+
+.water-flow.up {
+    animation: flowUp 1.2s linear infinite;
+    bottom: 0;
+}
+
+.water-flow.down {
+    animation: flowDown 1.2s linear infinite;
+    top: 0;
+}
+
+@keyframes flowUp {
+    0% {
+        height: 0;
+        bottom: 0;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    50% {
+        height: 100%;
+        bottom: 0;
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        height: 0;
+        bottom: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes flowDown {
+    0% {
+        height: 0;
+        top: 0;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    50% {
+        height: 100%;
+        top: 0;
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        height: 0;
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+.turbine-pump {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #E8E8E8 100%);
+    border: 5px solid #4A5A6A;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.4),
+        inset 0 2px 8px rgba(255, 255, 255, 0.3),
+        inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 6;
+}
+
+.turbine-icon, .pump-icon {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.turbine-icon.active, .pump-icon.active {
+    opacity: 1;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.facility-label {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: #2c3e50;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 4px 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 7;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.control-btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 20px 15px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    touch-action: manipulation;
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.control-btn.active {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    box-shadow: 0 4px 20px rgba(245, 87, 108, 0.5);
+}
+
+.control-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-icon {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+    .btn-text {
+        display: block;
+        line-height: 1.4;
+    }
+    
+    .btn-text small {
+        font-size: 10px;
+        opacity: 0.9;
+        font-weight: normal;
+        display: block;
+        margin-top: 4px;
+        line-height: 1.3;
+    }
+
+.info-panel {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.info-panel h3 {
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.info-item {
+    font-size: 13px;
+    color: #34495e;
+    line-height: 1.6;
+}
+
+.explanation {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.explanation h3 {
+    font-size: 22px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.explanation-box {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #4caf50;
+}
+
+.explanation-box.highlight {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+    border-left: 4px solid #ffc107;
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+.explanation-box h4 {
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    margin-top: 0;
+}
+
+.explanation-box p {
+    font-size: 15px;
+    color: #34495e;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.explanation-box p:last-child {
+    margin-bottom: 0;
+}
+
+.explanation-box ul,
+.explanation-box ol {
+    margin: 15px 0;
+    padding-left: 25px;
+    font-size: 14px;
+    color: #34495e;
+    line-height: 1.8;
+}
+
+.explanation-box li {
+    margin-bottom: 8px;
+}
+
+.explanation-box strong {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.explanation-box .note {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+    border-left: 3px solid #2196F3;
+    font-size: 14px;
+}
+
+/* Mobiel optimalisaties */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    .simulation-area {
+        min-height: 500px;
+    }
+
+    .upper-lake-container {
+        height: 32%;
+        top: 4%;
+    }
+
+    .lower-lake-container {
+        height: 18%;
+        bottom: 1%;
+    }
+
+    .water-label {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+
+    .reservoir-label {
+        font-size: 10px;
+        padding: 6px 10px;
+    }
+
+    .reservoir-label::before {
+        font-size: 12px;
+    }
+
+    .dam {
+        width: 70px;
+        height: 35px;
+    }
+
+    .pipeline-area {
+        width: 60px;
+    }
+
+    .turbine-pump {
+        width: 75px;
+        height: 75px;
+        font-size: 30px;
+    }
+
+    .facility-label {
+        font-size: 10px;
+        padding: 3px 8px;
+        bottom: -28px;
+    }
+
+    .control-btn {
+        padding: 18px 12px;
+        font-size: 13px;
+    }
+
+    .btn-icon {
+        font-size: 22px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .status-panel {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .windmills-container {
+        height: 10%;
+        padding: 0 3%;
+    }
+
+    .windmill {
+        width: 45px;
+    }
+
+    .windmill-tower {
+        width: 6px;
+    }
+
+    .windmill-nacelle {
+        width: 16px;
+        height: 10px;
+    }
+
+    .windmill-blades {
+        width: 40px;
+        height: 40px;
+    }
+
+    .blade {
+        height: 20px;
+    }
+
+    .explanation {
+        padding: 15px;
+    }
+
+    .explanation-box {
+        padding: 15px;
+    }
+
+    .explanation-box h4 {
+        font-size: 16px;
+    }
+
+    .explanation-box p,
+    .explanation-box ul,
+    .explanation-box ol {
+        font-size: 13px;
+    }
+}
+
+/* Animaties voor water beweging */
+.water.flowing {
+    animation: waterWave 2s ease-in-out infinite;
+}
+
+.water.flowing .water-surface {
+    animation: waterShimmer 3s ease-in-out infinite;
+}
+
+@keyframes waterWave {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes waterShimmer {
+    0%, 100% {
+        opacity: 0.3;
+        transform: translateX(0);
+    }
+    50% {
+        opacity: 0.5;
+        transform: translateX(10px);
+    }
+}
+
